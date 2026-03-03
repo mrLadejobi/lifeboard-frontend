@@ -1,0 +1,284 @@
+.board-container {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 20px 20px 60px; /* Extra padding at the bottom for breathing room */
+  font-family: 'Nunito', sans-serif;
+  color: var(--rosy-granite);
+}
+
+/* --- The Thought Jar (Message Creator) --- */
+.creator-card {
+  background-color: rgba(255, 255, 255, 0.6); /* Semi-transparent white */
+  backdrop-filter: blur(12px); /* The frosted glass effect */
+  padding: 32px;
+  border-radius: 24px;
+  border: 1px solid rgba(254, 201, 241, 0.6);
+  margin-bottom: 48px;
+  box-shadow: 0 10px 30px rgba(178, 121, 167, 0.08); /* A very soft, pillowy shadow */
+}
+
+.creator-card h3 {
+  margin-top: 0;
+  color: var(--amethyst-smoke);
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.creator-card textarea, 
+.creator-card input[type="url"] {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 16px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  color: var(--rosy-granite);
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+
+.creator-card textarea::placeholder,
+.creator-card input::placeholder {
+  color: #CBAAC3; /* Lighter, softer placeholder text */
+}
+
+.creator-card textarea:focus, 
+.creator-card input:focus {
+  outline: none;
+  border-color: var(--old-rose);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(211, 135, 171, 0.1);
+}
+
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.private-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--amethyst-smoke);
+  cursor: pointer;
+  font-weight: 600;
+  user-select: none; /* Prevents text highlighting when clicking */
+}
+
+/* Customizing the little checkbox */
+.private-toggle input[type="checkbox"] {
+  accent-color: var(--old-rose);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.form-footer button {
+  padding: 12px 28px;
+  background-color: var(--amethyst-smoke);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: 'Nunito', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.form-footer button:hover {
+  background-color: var(--old-rose);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(211, 135, 171, 0.3);
+}
+
+/* --- The Safe Space Feed (Message List) --- */
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--amethyst-smoke);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-top: 20px;
+}
+
+.message-card {
+  background-color: rgba(255, 255, 255, 0.85); /* Slightly more solid than the form so text is easy to read */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 24px 28px;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(178, 121, 167, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.message-card:hover {
+  transform: translateY(-2px);
+}
+
+.message-card.private {
+  background-color: rgba(254, 201, 241, 0.25); /* A very faint wash of Pink Orchid */
+  border: 2px dashed rgba(211, 135, 171, 0.4); /* Soft Old Rose dashes */
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(178, 121, 167, 0.15); /* Soft dividing line */
+}
+
+.message-header strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--amethyst-smoke);
+}
+
+.timestamp {
+  font-size: 0.85rem;
+  color: var(--rosy-granite);
+  opacity: 0.8;
+}
+
+.message-content {
+  line-height: 1.6;
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  white-space: pre-wrap; /* Keeps line breaks if they write paragraphs */
+}
+
+.message-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(254, 201, 241, 0.4);
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--old-rose);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.message-link:hover {
+  background-color: rgba(211, 135, 171, 0.15);
+}
+
+.private-badge {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  background-color: var(--old-rose);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  float: right;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Clearfix for the floated badge */
+.message-card::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* --- Replies Section Styling --- */
+.replies-section {
+  margin-top: 20px;
+  border-top: 1px solid rgba(178, 121, 167, 0.15);
+  padding-top: 16px;
+}
+
+.replies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(211, 135, 171, 0.3); /* Soft line grouping the replies */
+}
+
+.reply-item {
+  font-size: 0.95rem;
+  color: var(--rosy-granite);
+  background-color: rgba(255, 255, 255, 0.4);
+  padding: 10px 16px;
+  border-radius: 12px;
+}
+
+.reply-item strong {
+  color: var(--amethyst-smoke);
+}
+
+.reply-timestamp {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.reply-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--old-rose);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.reply-toggle-btn:hover {
+  color: var(--amethyst-smoke);
+}
+
+.reply-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reply-form input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid rgba(254, 201, 241, 0.8);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  font-family: 'Nunito', sans-serif;
+  color: var(--rosy-granite);
+}
+
+.reply-form input:focus {
+  outline: none;
+  border-color: var(--old-rose);
+}
+
+.reply-form button {
+  padding: 8px 20px;
+  background-color: var(--amethyst-smoke);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}

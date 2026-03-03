@@ -1,0 +1,54 @@
+/* We can declare your exact palette at the top as variables to make them easy to reuse later! */
+:root {
+  --rosy-granite: #948D9B;
+  --amethyst-smoke: #B279A7;
+  --old-rose: #D387AB;
+  --plum: #E899DC;
+  --pink-orchid: #FEC9F1;
+}
+
+.identity-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  font-family: sans-serif;
+  color: var(--rosy-granite); /* Using the darkest shade for the main text */
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+  width: 100%;
+  max-width: 500px;
+  padding: 0 20px;
+}
+
+.bento-card {
+  background-color: var(--pink-orchid);
+  border: 2px solid var(--plum);
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  color: var(--rosy-granite);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Adds a very soft shadow */
+}
+
+.bento-card:hover {
+  background-color: var(--old-rose);
+  border-color: var(--amethyst-smoke);
+  color: #fff; /* White text pops nicely against the darker Old Rose */
+  transform: translateY(-4px);
+  box-shadow: 0 8px 12px rgba(178, 121, 167, 0.2); /* A custom tinted shadow! */
+}
+
+.bento-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}

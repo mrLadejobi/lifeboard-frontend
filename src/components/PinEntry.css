@@ -1,0 +1,81 @@
+.pin-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.pin-box {
+  background-color: rgba(255, 255, 255, 0.7); /* Soft, semi-transparent white */
+  backdrop-filter: blur(10px); /* Frosted glass effect */
+  padding: 50px 40px;
+  border-radius: 24px;
+  text-align: center;
+  border: 1px solid rgba(254, 201, 241, 0.5);
+  box-shadow: 0 10px 30px rgba(178, 121, 167, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.welcome-title {
+  color: var(--amethyst-smoke);
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+.welcome-subtitle {
+  color: var(--rosy-granite);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.pin-form input {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 2px solid var(--pink-orchid);
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 12px;
+  box-sizing: border-box;
+  color: var(--rosy-granite);
+  transition: all 0.3s ease;
+}
+
+.pin-form input:focus {
+  outline: none;
+  border-color: var(--old-rose);
+  box-shadow: 0 0 0 4px rgba(211, 135, 171, 0.1);
+}
+
+.pin-form button {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--amethyst-smoke);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pin-form button:hover {
+  background-color: var(--old-rose);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(211, 135, 171, 0.3);
+}
+
+.error-text {
+  color: var(--old-rose);
+  margin-top: 20px;
+  font-weight: 600;
+}

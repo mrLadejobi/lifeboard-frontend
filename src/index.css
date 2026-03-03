@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* 🌟 Here is our missing palette! Now the whole app can see it. */
+:root {
+  --rosy-granite: #948D9B;
+  --amethyst-smoke: #B279A7;
+  --old-rose: #D387AB;
+  --plum: #E899DC;
+  --pink-orchid: #FEC9F1;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FFF0F5 0%, #FEC9F1 100%);
+  font-family: 'Nunito', sans-serif;
+  color: var(--rosy-granite);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
